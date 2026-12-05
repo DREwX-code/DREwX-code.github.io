@@ -166,6 +166,8 @@
   const projectCards = document.querySelectorAll('[data-category]');
   const filterButtons = document.querySelectorAll('[data-filter]');
   const directoryCount = document.querySelector('[data-project-count]');
+  const projectSearch = document.querySelector('[data-project-search]');
+  const projectEmpty = document.querySelector('[data-project-empty]');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   let activeFilter = 'all';
   let scrollFrame = 0;
@@ -238,6 +240,11 @@
       if (value !== undefined) element.setAttribute('aria-label', value);
     });
 
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+      const value = copy[element.dataset.i18nPlaceholder];
+      if (value !== undefined) element.setAttribute('placeholder', value);
+    });
+
     document.querySelectorAll('[data-i18n-alt]').forEach((element) => {
       const value = copy[element.dataset.i18nAlt];
       if (value !== undefined) element.setAttribute('alt', value);
@@ -277,7 +284,7 @@
     storage.set('drewx-language', language);
     updateThemeLabel();
     updateMenuLabel();
-    updateProjectCount();
+    applyProjectFilter(activeFilter);
     restoreViewport(viewportState);
   };
 
@@ -475,7 +482,11 @@
     activeFilter = filter;
     projectCards.forEach((card) => {
       const categories = card.dataset.category.split(' ');
-      card.classList.toggle('is-hidden', filter !== 'all' && !categories.includes(filter));
+      const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
+      const query = normalize(projectSearch?.value.trim() || '');
+      const matchesCategory = filter === 'all' || categories.includes(filter);
+      const matchesSearch = !query || normalize(card.textContent).includes(query);
+      card.classList.toggle('is-hidden', !matchesCategory || !matchesSearch);
     });
     filterButtons.forEach((button) => {
       const active = button.dataset.filter === filter;
@@ -483,7 +494,10 @@
       button.setAttribute('aria-pressed', String(active));
     });
     updateProjectCount();
+    if (projectEmpty) projectEmpty.hidden = [...projectCards].some((card) => !card.classList.contains('is-hidden'));
   };
+
+  projectSearch?.addEventListener('input', () => applyProjectFilter(activeFilter));
 
   languageSelect?.addEventListener('change', () => translatePage(languageSelect.value));
 
@@ -667,6 +681,24 @@
   } else {
     document.querySelectorAll('.reveal').forEach((element) => element.classList.add('visible'));
   }
+
+
+  const managerDevice = document.querySelector('[data-manager-device]');
+  const managerBrowser = document.querySelector('[data-manager-browser]');
+  const managerRows = document.querySelectorAll('tr[data-manager-device]');
+  const managerEmpty = document.querySelector('[data-manager-empty]');
+  const filterManagers = () => {
+    let visible = 0;
+    managerRows.forEach((row) => {
+      const matches = (managerDevice.value === 'all' || row.dataset.managerDevice === managerDevice.value)
+        && (managerBrowser.value === 'all' || row.dataset.managerBrowser === managerBrowser.value);
+      row.hidden = !matches;
+      if (matches) visible++;
+    });
+    if (managerEmpty) managerEmpty.hidden = visible > 0;
+  };
+  managerDevice?.addEventListener('change', filterManagers);
+  managerBrowser?.addEventListener('change', filterManagers);
 
   const noteStorageKey = 'drewx-premium-preview-note';
   const noteRow = document.querySelector('.gf-primary-row');

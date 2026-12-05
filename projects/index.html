@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;520;600;650;720&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=9fea118772c4">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=fix-controls-stats-4">
 </head>
 <body data-page="projects">
   <a class="skip-link" href="#content" data-i18n="skipLink">Aller au contenu</a>
@@ -80,15 +80,16 @@
         <div class="filter-group" role="group" aria-label="Filtrer les projets" data-i18n-aria="filterLabel">
           <span class="filter-label" data-i18n="filterLabel">Filtrer les projets</span>
           <button class="filter-button active" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">Tous</button>
-          <button class="filter-button" type="button" data-filter="featured" aria-pressed="false" data-i18n="filterFeatured">Phares</button>
+          <button class="filter-button" type="button" data-filter="extension" aria-pressed="false" data-i18n="filterExtension">Extensions</button>
           <button class="filter-button" type="button" data-filter="userscript" aria-pressed="false" data-i18n="filterUserscript">Userscripts</button>
           <button class="filter-button" type="button" data-filter="tool" aria-pressed="false" data-i18n="filterTool">Outils web</button>
         </div>
-        <span class="directory-count" data-project-count>8 projets</span>
+        <div class="directory-tools"><label class="directory-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input type="search" data-project-search data-i18n-placeholder="projectSearch" data-i18n-aria="projectSearch" placeholder="Rechercher un projet" aria-label="Rechercher un projet" autocomplete="off"></label><span class="directory-count" data-project-count aria-live="polite">8 projets</span></div>
       </div>
 
+      <p class="directory-empty" data-project-empty data-i18n="projectEmpty" hidden>Aucun projet trouvé.</p>
       <div class="directory-grid">
-        <article class="directory-card reveal" data-category="featured userscript">
+        <article class="directory-card reveal" data-category="featured userscript extension">
           <span class="directory-index">01</span>
           <div>
             <div class="directory-top">
@@ -276,7 +277,7 @@
     <div class="footer-bottom wrap"><span>© <span data-year></span> DREwX</span><span class="footer-status" data-i18n="footerStatus">Construit en France · Open source</span><a class="back-to-top" href="#top"><span data-i18n="footerTop">Retour en haut</span><span aria-hidden="true">↑</span></a></div>
   </footer>
 
-  <script defer src="../assets/js/translations.js?v=ae8f4bbee8cc"></script>
-  <script defer src="../assets/js/main.js?v=b97494b81ca3"></script>
+  <script defer src="../assets/js/translations.js?v=motion-search-3"></script>
+  <script defer src="../assets/js/main.js?v=fix-controls-stats-4"></script>
 </body>
 </html>
